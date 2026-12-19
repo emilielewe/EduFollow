@@ -53,7 +53,7 @@ git push -u origin feature/1-exemple
 La branche `main` est **protégée** :
 
 - ❌ push direct interdit : tout passe par **Pull Request** 
-- ✅ le workflow **CI doit être vert** (`backend`, `frontend`)
+- ✅ Le pipeline doit réussir avant la fusion
 - ✅ **au moins 1 approbation** d'un autre membre du groupe
 - ✅ la branche doit être **à jour avec `main`**
 - ✅ toutes les conversations de revue sont résolues
