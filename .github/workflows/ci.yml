@@ -2,32 +2,37 @@ name: EduFollow CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  setup:
-    name: Environment setup
+  verify:
+    name: EduFollow verification
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      EXPO_NO_TELEMETRY: '1'
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v6
+      - name: Installer Node.js 24
+        uses: actions/setup-node@v6
         with:
           node-version: '24'
-
-      - name: Check Node.js version
-        run: node --version
-
-      - name: Check npm version
-        run: npm --version
+          cache: npm
+      - name: Installer les dépendances verrouillées
+        run: npm ci
+      - name: Compiler l’API NestJS
+        run: npm run build:api
+      - name: Tester le client partagé et l’API avec SQLite en mémoire
+        run: npm test
+      - name: Construire le site Next.js
+        run: npm run build:web
+      - name: Vérifier TypeScript et produire le bundle Android
+        run: npm run build:mobile
