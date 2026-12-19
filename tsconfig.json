@@ -1,0 +1,9 @@
+{
+  "extends": "./node_modules/expo/tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true,
+    "jsx": "react-native",
+    "types": ["node", "react"]
+  },
+  "include": ["frontend/mobile/**/*.tsx", "frontend/planning.ts"]
+}

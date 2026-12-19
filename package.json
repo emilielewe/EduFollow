@@ -1,0 +1,36 @@
+{
+  "name": "edufollow",
+  "private": true,
+  "version": "0.1.0",
+  "main": "index.js",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev:api": "npm run build:api && node backend/dist/main.js",
+    "dev:web": "next dev frontend/web --webpack",
+    "dev:mobile": "expo start",
+    "build:api": "tsc -p backend",
+    "build:web": "next build frontend/web --webpack",
+    "build:mobile": "tsc --noEmit && expo export --platform android --output-dir dist/android --max-workers 2",
+    "test": "node --test tests/planning.test.cjs",
+    "verify": "npm run build:api && npm test && npm run build:web && npm run build:mobile"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.2.14",
+    "@nestjs/core": "^11.2.14",
+    "@nestjs/platform-express": "^11.2.14",
+    "expo": "^55.0.32",
+    "next": "^16.5.3",
+    "react": "19.2",
+    "react-dom": "19.2",
+    "react-native": "^0.83.10",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4"
+  }
+}
