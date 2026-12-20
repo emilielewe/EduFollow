@@ -5,12 +5,12 @@ Ce guide explique **comment travailler sur le dépôt**, de la création d'une b
 
 ## 1. Stack technique
 
-| Couche | Technologie | Dossier |
-|---|---|---|
-| Frontend mobile / web | React Native avec Expo / Next.js (TypeScript) | `frontend/` |
-| Backend (API REST) | NestJS (TypeScript) | `backend/` |
-| Base de données | SQLite | `backend/data/` |
-| CI | GitHub Actions | `.github/workflows/` |
+| Couche                | Technologie                                   | Dossier              |
+| --------------------- | --------------------------------------------- | -------------------- |
+| Frontend mobile / web | React Native avec Expo / Next.js (TypeScript) | `frontend/`          |
+| Backend (API REST)    | NestJS (TypeScript)                           | `backend/`           |
+| Base de données       | SQLite                                        | `backend/data/`      |
+| CI                    | GitHub Actions                                | `.github/workflows/` |
 
 ### Installation locale
 
@@ -46,10 +46,10 @@ npm run verify
 
 Lancez l'API en premier et laissez son terminal ouvert. Pour chaque interface souhaitée, ouvrez un autre terminal à la racine du dépôt.
 
-| Terminal | Commande | Accès |
-|---|---|---|
-| 1 — API | `npm run dev:api` | [Liste des devoirs](http://localhost:3001/devoirs) |
-| 2 — Web | `npm run dev:web` | [Site EduFollow](http://localhost:3000) |
+| Terminal   | Commande             | Accès                                                                    |
+| ---------- | -------------------- | ------------------------------------------------------------------------ |
+| 1 — API    | `npm run dev:api`    | [Liste des devoirs](http://localhost:3001/devoirs)                       |
+| 2 — Web    | `npm run dev:web`    | [Site EduFollow](http://localhost:3000)                                  |
 | 3 — Mobile | `npm run dev:mobile` | Avec un émulateur Android ouvert, appuyez sur `a` dans le terminal Expo. |
 
 Pour arrêter un processus, utilisez `Ctrl+C` dans son terminal.
@@ -63,13 +63,13 @@ Pour arrêter un processus, utilisez `Ctrl+C` dans son terminal.
 <type>/<numéro-issue>-<description-courte>
 ```
 
-| Type | Usage |
-|---|---|
-| `feature/` | nouvelle fonctionnalité |
-| `fix/` | correction de bug |
-| `docs/` | documentation |
-| `chore/` | outillage, dépendances, CI |
-| `release/` | préparation d'une release |
+| Type       | Usage                      |
+| ---------- | -------------------------- |
+| `feature/` | nouvelle fonctionnalité    |
+| `fix/`     | correction de bug          |
+| `docs/`    | documentation              |
+| `chore/`   | outillage, dépendances, CI |
+| `release/` | préparation d'une release  |
 
 Toutes les branches sont poussées sur le dépôt **`origin`** (le groupe a les droits d'écriture) et une branche = une issue.
 
@@ -128,11 +128,29 @@ Référencer l'issue dans le corps du commit avec `Refs #1`.
 ## 5. Conventions de code
 
 - Nommage : `camelCase` (variables/fonctions), `PascalCase` (classes, composants React, DTO), `kebab-case` (noms de fichiers sauf conventions des frameworks), `UPPER_SNAKE_CASE` (constantes).
-- **NestJS** : un module par domaine (`auth`, `chat`, `photos`…), logique métier dans les *services*, validation par DTO.
+- **NestJS** : un module par domaine (`auth`, `chat`, `photos`…), logique métier dans les _services_, validation par DTO.
 - **React** : composants fonctionnels, un composant par fichier.
 - **Tests** : toute nouvelle fonctionnalité ou correction de bug s'accompagne de tests.
 - Aucun secret dans le dépôt. Utiliser les variables d'environnement via `.env` (ignoré par Git).
 - RGPD : aucune donnée réelle d'élève dans les jeux de test ni dans les logs.
+
+### Vérification automatique de la qualité du code
+
+Le projet utilise ESLint et Prettier pour garantir le respect des conventions de code.
+
+- **ESLint** : détecte les erreurs et certaines mauvaises pratiques dans le code JavaScript et TypeScript.
+- **Prettier** : garantit un formatage uniforme du code (indentation de 2 espaces, guillemets simples, points-virgules et longueur de ligne cible de 100 caractères).
+
+Avant de soumettre une Pull Request, chaque contributeur doit exécuter :
+
+```bash
+npm run format
+npm run format:check
+npm run lint
+npm run verify
+```
+
+Les vérifications ESLint et Prettier sont aussi exécutées automatiquement dans le pipeline CI de GitHub Actions. En cas d'échec, la Pull Request ne doit pas être fusionnée.
 
 ## 6. Pull Requests et revue
 
@@ -143,7 +161,7 @@ Référencer l'issue dans le corps du commit avec `Refs #1`.
 
 ## 7. Politique de release
 
-- **Fréquence** : une release **toutes les 2 semaines** (fin de sprint), plus un *hotfix* immédiat en cas de bug bloquant.
+- **Fréquence** : une release **toutes les 2 semaines** (fin de sprint), plus un _hotfix_ immédiat en cas de bug bloquant.
 - **Version** : `vMAJEUR.MINEUR.CORRECTIF`. Une rupture de compatibilité augmente le majeur, une fonctionnalité compatible augmente le mineur et une correction augmente le dernier nombre.
 
 ### Procédure
