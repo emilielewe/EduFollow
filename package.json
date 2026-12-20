@@ -15,7 +15,9 @@
     "build:mobile": "tsc --noEmit && expo export --platform android --output-dir dist/android --max-workers 2",
     "test": "node --test tests/planning.test.cjs",
     "verify": "npm run build:api && npm test && npm run build:web && npm run build:mobile",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@nestjs/common": "^11.2.14",
@@ -35,6 +37,7 @@
     "@types/react": "^19.3.4",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
+    "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0"
   }

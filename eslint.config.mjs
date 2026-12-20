@@ -1,16 +1,16 @@
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
-import globals from "globals";
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import globals from 'globals';
 
 export default [
   {
     ignores: [
-      "**/node_modules/**",
-      "**/dist/**",
-      "**/.next/**",
-      "**/.expo/**",
-      "**/next-env.d.ts",
-      "**/coverage/**",
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/.next/**',
+      '**/.expo/**',
+      '**/next-env.d.ts',
+      '**/coverage/**',
     ],
   },
 
@@ -18,7 +18,7 @@ export default [
   ...tseslint.configs.recommended,
 
   {
-    files: ["**/*.{js,mjs,cjs,ts,tsx,jsx}"],
+    files: ['**/*.{js,mjs,cjs,ts,tsx,jsx}'],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -28,9 +28,9 @@ export default [
   },
 
   {
-    files: ["**/*.cjs"],
+    files: ['**/*.cjs'],
     rules: {
-      "@typescript-eslint/no-require-imports": "off",
+      '@typescript-eslint/no-require-imports': 'off',
     },
   },
 ];
