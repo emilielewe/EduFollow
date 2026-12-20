@@ -2,13 +2,17 @@ name: EduFollow CI
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
@@ -21,6 +25,8 @@ jobs:
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Installer Node.js 24
         uses: actions/setup-node@v6
         with:
@@ -40,3 +46,17 @@ jobs:
         run: npm run build:web
       - name: Vérifier TypeScript et produire le bundle Android
         run: npm run build:mobile
+      - name: Conserver le backend compilé
+        uses: actions/upload-artifact@v7
+        with:
+          name: edufollow-api-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/dist/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Conserver le bundle Android
+        uses: actions/upload-artifact@v7
+        with:
+          name: edufollow-android-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/android/
+          retention-days: 14
+          if-no-files-found: error
