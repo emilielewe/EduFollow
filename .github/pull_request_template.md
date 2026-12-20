@@ -1,9 +1,15 @@
-Description d'une pull request
+## Description
+
+Expliquez ce qui change et pourquoi.
 
 Closes #<numéro de l'issue>
 
-Checklist
-[ ] Le projet compile et les tests passent en local
-[ ] J'ai ajouté/mis à jour des tests
-[ ] Mes commits respectent la convention
-[ ] J'ai mis à jour la documentation si nécessaire
+## Checklist
+
+- [ ] `npm run verify` réussit en local.
+- [ ] Les tests sont ajoutés ou mis à jour si nécessaire.
+- [ ] La documentation est à jour.
+- [ ] La branche est à jour avec `main`.
+- [ ] Le contrôle **EduFollow verification** est vert.
+- [ ] Une autre personne du groupe a relu et approuvé la PR.
+- [ ] Les conversations de revue sont résolues.
