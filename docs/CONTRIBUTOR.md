@@ -24,11 +24,11 @@ npm -v
 
 Si `node -v` n'affiche pas `v24.x.x`, installez Node.js 24 puis rouvrez le terminal et VS Code. SQLite est intégré à Node.js 24.
 
-Pour le premier clonage, remplacez `URL_DU_DEPOT` par l'adresse HTTPS du dépôt GitHub (https://github.com/emilielewe/EduFollow.git). Si le dépôt est déjà cloné, ouvrez directement le dossier qui contient `package.json` et `package-lock.json`.
+Pour le premier clonage, utilisez l'adresse HTTPS du dépôt GitHub. Si le dépôt est déjà cloné, ouvrez directement le dossier qui contient `package.json` et `package-lock.json`.
 
 ```bash
 git clone https://github.com/emilielewe/EduFollow.git
-cd edufollow
+cd EduFollow
 ```
 
 Exécutez les commandes suivantes **à la racine du dépôt**, une par une. En cas d'erreur, corrigez-la avant de continuer.
@@ -40,7 +40,7 @@ npm run verify
 
 `npm ci` installe les dépendances à partir de `package-lock.json`. Relancez cette commande après une mise à jour des dépendances. Conservez les deux fichiers npm dans Git.
 
-`npm run verify` compile l'API, lance les tests, construit le site web et vérifie le code mobile avant de produire le bundle Android. Pour relancer uniquement les tests après une modification du backend, exécutez d'abord `npm run build:api`, puis `npm test`.
+`npm run verify` vérifie le formatage et la qualité du code, compile l'API, lance les tests, construit le site web et vérifie le code mobile avant de produire le bundle Android. Pour relancer uniquement les tests après une modification du backend, exécutez d'abord `npm run build:api`, puis `npm test`.
 
 ### Lancement en local
 
@@ -71,7 +71,7 @@ Pour arrêter un processus, utilisez `Ctrl+C` dans son terminal.
 | `chore/`   | outillage, dépendances, CI |
 | `release/` | préparation d'une release  |
 
-Toutes les branches sont poussées sur le dépôt **`origin`** (le groupe a les droits d'écriture) et une branche = une issue.
+Toutes les branches sont poussées sur le dépôt **`origin`** (le groupe a les droits d'écriture) et une branche = une issue. On privilégie des branches courtes et des changements de petite taille, intégrés dès que la CI et la revue sont terminées.
 
 ### Exemple concret
 
@@ -81,31 +81,30 @@ Adaptez le numéro de l'issue, le nom de la branche et les fichiers à votre tâ
 git status
 git switch main
 git pull --ff-only origin main
-git switch -c feature/1-tri-devoirs
+git switch -c feature/2-classroom-messaging
 
 # Après le développement et l'ajout des tests
 npm run verify
-git add backend/src/planning.ts tests/planning.test.cjs
+git add frontend/ tests/
 git diff --cached --stat
-git commit -m "feat(planning): trie les devoirs par échéance" -m "Refs #1"
-git push -u origin feature/1-tri-devoirs
+git commit -m "feat(chat): ajoute un fil de discussion" -m "Refs #2"
+git push -u origin feature/2-classroom-messaging
 ```
 
-Ouvrez ensuite une Pull Request vers `main` avec `Closes #1` dans la description.
+Ouvrez ensuite une Pull Request vers `main` avec `Closes #2` dans la description.
 
 ## 3. Règles de fusion vers `main`
 
-La branche `main` doit être **protégée** dans les paramètres GitHub du dépôt.
+La branche `main` représente la version stable du projet. Les contributeurs doivent respecter les règles suivantes :
 
-- ❌ Push direct interdit, tout passe par **Pull Request**.
-- ✅ Le contrôle **EduFollow verification** doit réussir avant la fusion.
-- ✅ **Au moins 1 approbation** d'un autre membre du groupe est nécessaire.
-- ✅ La branche doit être **à jour avec `main`**.
-- ✅ Toutes les conversations de revue sont résolues.
-- Un seul commit par PR sur `main` grâce à **Squash and merge**.
-- La branche est **supprimée** après fusion.
+- Aucun push direct vers `main` : tout passe par une Pull Request.
+- Le contrôle **EduFollow verification** doit réussir avant la fusion.
+- Au moins une approbation d'un autre membre du groupe est nécessaire.
+- La branche doit être à jour avec `main` et les conversations de revue résolues.
+- La fusion **Squash and merge** est privilégiée.
+- La branche est supprimée après fusion lorsque la tâche est terminée.
 
-L'auteur de la PR ne fusionne pas sa propre PR sans relecture.
+L'auteur ne fusionne pas sa propre PR sans relecture. Le dépôt EduFollow est privé. Les règles de protection de `main` ont été configurées, mais leur application automatique est limitée par l'offre GitHub actuellement utilisée. Les membres vérifient donc manuellement ces conditions avant chaque fusion. Si la CI de `main` échoue, l'équipe donne la priorité à sa correction.
 
 ## 4. Convention de messages de commit
 
@@ -141,23 +140,30 @@ Le projet utilise ESLint et Prettier pour garantir le respect des conventions de
 - **ESLint** : détecte les erreurs et certaines mauvaises pratiques dans le code JavaScript et TypeScript.
 - **Prettier** : garantit un formatage uniforme du code (indentation de 2 espaces, guillemets simples, points-virgules et longueur de ligne cible de 100 caractères).
 
-Avant de soumettre une Pull Request, chaque contributeur doit exécuter :
+Avant de soumettre une Pull Request, chaque contributeur peut corriger le formatage avec `npm run format`, puis doit exécuter :
 
 ```bash
-npm run format
-npm run format:check
-npm run lint
 npm run verify
 ```
 
-Les vérifications ESLint et Prettier sont aussi exécutées automatiquement dans le pipeline CI de GitHub Actions. En cas d'échec, la Pull Request ne doit pas être fusionnée.
+Cette commande exécute les mêmes vérifications que le pipeline, de la qualité du code aux builds. Les étapes sont séparées dans GitHub Actions pour identifier rapidement les erreurs. En cas d'échec, la Pull Request ne doit pas être fusionnée.
 
 ## 6. Pull Requests et revue
 
 1. Remplir le modèle de PR (lien vers l'issue, checklist).
-2. Attendre que la CI soit verte. Le workflow **EduFollow CI** se lance à l'ouverture d'une PR vers `main`, à chaque nouveau push sur cette PR et à chaque push sur `main`. On peut aussi le lancer manuellement depuis **Actions → EduFollow CI → Run workflow**.
+2. Attendre que la CI soit verte. Le workflow **EduFollow CI** se lance à chaque push sur une branche, à l'ouverture d'une PR vers `main` et à chaque nouveau push sur cette PR. On peut aussi le lancer manuellement depuis **Actions → EduFollow CI → Run workflow**.
 3. Demander une revue. Le relecteur commente, demande des changements ou approuve.
 4. Fusion par l'auteur après approbation et validation des règles de la section 3.
+
+### Résultats de la CI
+
+Depuis l'onglet Actions, ouvrez le run correspondant au commit. Vérifiez le statut de chaque étape et consultez les logs en cas d'échec. Les anciens runs en cours sur la même référence peuvent être annulés au profit du plus récent. La CI conserve pendant 14 jours le backend compilé et le bundle Android dans les artefacts du run; le numéro du run permet de retrouver le commit et les logs associés. Un bundle Android n'est pas un APK installé ni un déploiement.
+
+### Suivi des dépendances
+
+Le workflow **EduFollow Dependency Audit** analyse les dépendances npm après modification du manifeste ou du verrou sur `main`, chaque lundi à 7 h UTC et sur déclenchement manuel. Un résultat critique ou élevé fait échouer ce workflow séparé; les contrôles de compilation et de tests restent indépendants. Le rapport JSON est disponible dans les artefacts du run. Les résultats doivent être examinés et, si nécessaire, faire l'objet d'une issue de sécurité. Dependabot propose des mises à jour régulières des dépendances npm et des actions GitHub.
+
+Une mise à jour doit passer par une branche et les vérifications habituelles. Ne pas appliquer automatiquement `npm audit fix --force` : une mise à jour incompatible peut casser Expo ou React Native. Le suivi de la sécurité est distinct d'une garantie d'absence de vulnérabilité.
 
 ## 7. Politique de release
 
