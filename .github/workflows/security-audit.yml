@@ -1,0 +1,41 @@
+name: EduFollow Dependency Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/security-audit.yml
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit des dépendances npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Installer Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Analyser les dépendances
+        run: npm audit --audit-level=high --json > npm-audit.json
+      - name: Conserver le rapport d’audit
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: npm-audit.json
+          retention-days: 14
+          if-no-files-found: warn
