@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - name: Installer les dépendances verrouillées
         run: npm ci
+      - name: Vérifier la qualité du code avec ESLint
+        run: npm run lint
       - name: Compiler l’API NestJS
         run: npm run build:api
       - name: Tester le client partagé et l’API avec SQLite en mémoire
